@@ -1,30 +1,28 @@
 #include <stdio.h>
 #include <stdlib.h>
-#include <time.h>
 #include <unistd.h>
+#include <time.h>
 
 int main() {
-    // مصفوفة من الحروف والأرقام اللي هتظهر على الشاشة
     char chars[] = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ";
-    int i;
-
-    // كود اللون الأخضر (ANSI Escape Code)
-    printf("\033[0;32m"); 
     
-    // تهيئة الأرقام العشوائية بناءً على وقت الجهاز
-    srand(time(NULL)); 
+    srand(time(NULL));
 
-    while(1) {
-        for(i = 0; i < 80; i++) {
-            // طباعة حرف عشوائي بنسبة معينة لعمل شكل المطر
-            if(rand() % 10 > 7) 
-                printf("%c ", chars[rand() % 36]);
-            else 
-                printf("  ");
+    // تشغيل لا نهائي
+    while (1) {
+        // طباعة سطر من الحروف
+        for (int i = 0; i < 80; i++) {
+            // لون أخضر
+            printf("\033[0;32m");
+            
+            // اختيار حرف عشوائي
+            printf("%c", chars[rand() % (sizeof(chars) - 1)]);
         }
+
         printf("\n");
-        // سرعة الهبوط بالمايكرو ثانية
-        usleep(50000); 
+
+        // تأخير بسيط
+        usleep(30000);
     }
 
     return 0;
